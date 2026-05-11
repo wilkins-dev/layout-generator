@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sizelabs Layout Generator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Sizelabs sales utility</p>
+      <h1>Layout generator</h1>
+      <p class="subhead">Create quick concept layouts for conveyors, dimensioners, barcode readers, checkweighers, and sorters.</p>
+    </div>
+    <div class="actions">
+      <button id="exportSvgBtn" type="button">Export SVG</button>
+      <button id="exportPngBtn" type="button">Export PNG</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel">
+      <section>
+        <h2>Project</h2>
+        <label>
+          Layout title
+          <input id="layoutTitle" value="Sorting system - complete with exit conveyor" />
+        </label>
+        <label>
+          Customer / note
+          <input id="layoutNote" value="Concept only. Final dimensions require engineering approval." />
+        </label>
+      </section>
+
+      <section>
+        <h2>Add module</h2>
+        <div class="grid two">
+          <label>
+            Type
+            <select id="moduleType">
+              <option value="infeed">In-feed conveyor</option>
+              <option value="processing">Processing conveyor</option>
+              <option value="checkweigher">Weight checker</option>
+              <option value="parcel-dimensioner">Parcel dimensioner</option>
+              <option value="pallet-dimensioner">Pallet dimensioner</option>
+              <option value="barcode-reader">Barcode reader</option>
+              <option value="exit">Outfeed / exit conveyor</option>
+              <option value="sorter">Sorter</option>
+            </select>
+          </label>
+          <label>
+            Label
+            <input id="moduleLabel" placeholder="Auto" />
+          </label>
+          <label>
+            Length, ft
+            <input id="moduleLength" type="number" min="1" step="0.5" value="5" />
+          </label>
+          <label>
+            Width, ft
+            <input id="moduleWidth" type="number" min="1" step="0.5" value="3" />
+          </label>
+          <label>
+            Height, ft
+            <input id="moduleHeight" type="number" min="1" step="0.5" value="3" />
+          </label>
+          <label>
+            Sorter lanes
+            <input id="moduleLanes" type="text" value="4x4" />
+          </label>
+        </div>
+        <button id="addModuleBtn" type="button" class="primary">Add module</button>
+      </section>
+
+      <section>
+        <h2>Modules</h2>
+        <ol id="moduleList" class="module-list"></ol>
+      </section>
+
+      <section>
+        <h2>Presets</h2>
+        <div class="button-row">
+          <button id="presetParcelBtn" type="button">Parcel line</button>
+          <button id="presetPalletBtn" type="button">Pallet line</button>
+          <button id="clearBtn" type="button" class="danger">Clear</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="canvas-card">
+      <div id="drawingMount" class="drawing-mount" aria-label="Generated layout drawing"></div>
+    </section>
+  </main>
+
+  <template id="moduleItemTemplate">
+    <li>
+      <div class="module-row">
+        <button class="handle" type="button" title="Move up/down">↕</button>
+        <div>
+          <strong class="item-title"></strong>
+          <small class="item-meta"></small>
+        </div>
+        <div class="item-actions">
+          <button class="up" type="button" title="Move up">↑</button>
+          <button class="down" type="button" title="Move down">↓</button>
+          <button class="remove" type="button" title="Remove">×</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
